@@ -56,6 +56,11 @@ Notable changes to this personal workstation toolbox. Newest first.
 
 ### Added
 
+- **OpenAI Docs and xAI Docs MCPs are off by default.** `ai/mcp/servers.json` sets
+  `defaultEnabled: false` for both: the Claude install drops them from `~/.claude.json`, the
+  other clients get `enabled = false`, and omp (which imports those configs) stops loading them.
+  `repo-knowledge` is now `externallyManaged`: `ai/setup.py` no longer removes or rewrites the
+  entry its own installer registers (a Claude install used to delete it).
 - **omp's browser tool opens a visible window.** `ai/config/omp/config.yml` sets
   `browser.headless: false`, so `browser.open` shows the page being driven (managed Chromium on
   Windows, the WebKit viewer on macOS). Pass `headed: false` per open, or use `/browser headless`

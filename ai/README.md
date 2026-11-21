@@ -156,11 +156,11 @@ Options go under `pluginConfigs.<name>.options` in `settings.json`.
 | --- | --- | --- |
 | Context7 | Enabled | Imported from Grok/OpenCode; optional `CONTEXT7_API_KEY` for higher limits |
 | Microsoft Learn | Enabled | Imported from Grok; public documentation endpoint |
-| OpenAI Docs | Enabled | Added to make OpenAI documentation available in every client |
-| xAI Docs | Enabled | Imported from Grok; public documentation endpoint |
+| OpenAI Docs | Disabled | Public documentation endpoint; `--enable openai-docs` |
+| xAI Docs | Disabled | Imported from Grok; public documentation endpoint; `--enable xai-docs` |
 | Playwright | Enabled | Node/npx required; `--disable playwright` to skip |
 | GitHub | Disabled | `--enable github`; `GITHUB_PERSONAL_ACCESS_TOKEN` required |
-| repo-knowledge | Disabled | Local stdio server from [plugins/repo-knowledge](plugins/repo-knowledge/README.md); its `install.sh` registers it with each client, so `--enable` is only for clients it does not cover |
+| repo-knowledge | Not managed | Local stdio server from [plugins/repo-knowledge](plugins/repo-knowledge/README.md); its `install.sh` registers it with each client, and the setup script neither renders nor removes that entry (`externallyManaged`). `--enable repo-knowledge` writes it for clients the plugin does not cover |
 
 `--enable` and `--disable` override registry defaults for that invocation. To make
 selection persistent across reinstalls, edit `defaultEnabled` in the registry.

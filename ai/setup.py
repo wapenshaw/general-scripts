@@ -131,6 +131,8 @@ def native_server(client, server, enabled, platform, templates=False):
 def render_mcps(registry, platform, enable, disable, templates=False):
     result = {client: {} for client in MCP_CLIENTS}
     for name, server in registry.items():
+        if server.get("externallyManaged") and name not in enable and not templates:
+            continue
         enabled = (server.get("defaultEnabled", False) or name in enable) and name not in disable
         if enabled and not templates and (token_var := server.get("bearerTokenEnv")) and not os.environ.get(token_var):
             raise MissingEnvironmentError(f"{name} requires environment variable {token_var}; no value is written to config")
@@ -311,6 +313,8 @@ def main():
     node = (find_node() if platform == actual_platform else None) or "node"
     # Always quote Windows paths, including paths with shell metacharacters.
     quote = lambda parts: " ".join('"' + part + '"' for part in parts) if platform == "windows" else shlex.join(parts)
+    # Servers whose own installer registers them (repo-knowledge): neither rendered nor removed unless --enable names them.
+    unmanaged = {name for name, server in registry.items() if server.get("externallyManaged") and name not in args.enable}
     planned = {}
     for client in args.clients:
         client_root = client_roots[client]
@@ -425,13 +429,13 @@ def main():
             user_path = (client_root / ".claude.json") if args.home is None and os.environ.get("CLAUDE_CONFIG_DIR") else home / ".claude.json"
             user_config = load_config(user_path) if args.install else {}
             servers = user_config.setdefault("mcpServers", {})
-            for name in registry:
+            for name in registry.keys() - unmanaged:
                 servers.pop(name, None)
             servers.update(mcps[client])
             planned[user_path] = encode(user_path, user_config)
         else:
             servers = desired.setdefault(section, {})
-            for name in registry:
+            for name in registry.keys() - unmanaged:
                 servers.pop(name, None)
             servers.update(mcps[client])
         planned[target] = encode(target, desired)
