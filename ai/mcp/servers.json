@@ -17,13 +17,13 @@
     "openai-docs": {
       "transport": "http",
       "url": "https://developers.openai.com/mcp",
-      "defaultEnabled": true,
+      "defaultEnabled": false,
       "observedIn": []
     },
     "xai-docs": {
       "transport": "http",
       "url": "https://docs.x.ai/api/mcp",
-      "defaultEnabled": true,
+      "defaultEnabled": false,
       "observedIn": ["grok"]
     },
     "playwright": {

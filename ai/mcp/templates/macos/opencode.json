@@ -16,12 +16,12 @@
     "openai-docs": {
       "url": "https://developers.openai.com/mcp",
       "type": "remote",
-      "enabled": true
+      "enabled": false
     },
     "xai-docs": {
       "url": "https://docs.x.ai/api/mcp",
       "type": "remote",
-      "enabled": true
+      "enabled": false
     },
     "playwright": {
       "type": "local",
