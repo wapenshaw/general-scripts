@@ -129,13 +129,14 @@ foreach ($property in $config.pnpm.PSObject.Properties) {
     else { $pnpmText = $pnpmText.TrimEnd() + "`n$line`n" }
 }
 Write-ManagedFile $pnpmConfig $pnpmText
-# Environment is authoritative for npm/pip cache; keep authentication and other config.
+# npm cache is also pinned in ~/.npmrc: MCP clients start stdio servers (npx) with an
+# allowlisted environment that drops NPM_CONFIG_CACHE but keeps USERPROFILE, so npm
+# would fall back to %LOCALAPPDATA%\npm-cache. Keep authentication and other config.
 $npmrc = Join-Path $HOME '.npmrc'
-if (Test-Path -LiteralPath $npmrc) {
-    $text = Get-Content -LiteralPath $npmrc -Raw
-    $text = [regex]::Replace($text, '(?m)^\s*(?:cache|store-dir|cache-dir|state-dir|global-dir|global-bin-dir)\s*=[^\r\n]*(?:\r?\n|$)', '')
-    Write-ManagedFile $npmrc $text
-}
+$text = if (Test-Path -LiteralPath $npmrc) { Get-Content -LiteralPath $npmrc -Raw } else { '' }
+$text = [regex]::Replace($text, '(?m)^\s*(?:cache|store-dir|cache-dir|state-dir|global-dir|global-bin-dir)\s*=[^\r\n]*(?:\r?\n|$)', '')
+$text = $text.TrimEnd() + "`ncache=$($managed['NPM_CONFIG_CACHE'])`n"
+Write-ManagedFile $npmrc $text.TrimStart()
 $pipIni = Join-Path $env:APPDATA 'pip/pip.ini'
 if (Test-Path -LiteralPath $pipIni) {
     $text = [regex]::Replace((Get-Content -LiteralPath $pipIni -Raw), '(?m)^\s*cache-dir\s*=[^\r\n]*(?:\r?\n|$)', '')

@@ -13,6 +13,8 @@ The default root is `Z:\Packages`. Override with `-Root` or edit the manifest.
 Settings use User scope; dependencies and caches are available to terminals, IDEs
 and scripts without running a shell profile. Node belongs to nvm v2, Python to uv,
 and pnpm uses a standalone binary and global `config.yaml`. Corepack is not enabled.
+The npm cache is also written to `~/.npmrc`, because MCP clients launch `npx` servers
+with a reduced environment that drops `NPM_CONFIG_CACHE`.
 
 The manifest covers Cargo/Rustup, Go, Gradle, Maven, npm, pnpm, pip, uv, Poetry,
 NuGet, Bun (binary, globals and cache), .NET global tools (`DOTNET_CLI_HOME`),
