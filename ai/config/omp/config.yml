@@ -144,8 +144,6 @@ extendedContext: true
 advisor:
   enabled: true
   reviewMode: agent-end
-enabledProviders:
-  - claude
 memory:
   backend: mnemopi
 mnemopi:

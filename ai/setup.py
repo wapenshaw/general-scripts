@@ -23,8 +23,9 @@ from ruamel.yaml import YAML
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parent
 CLIENTS = ("claude", "codex", "grok", "opencode")
-# Clients with preferences but no MCP definitions rendered by this script.
+# Clients with preferences installed here; omp also gets registry MCPs in its own mcp.json.
 EXTRA_CLIENTS = ("agy", "omp")
+MCP_CLIENTS = CLIENTS + ("omp",)
 
 
 class MissingEnvironmentError(ValueError):
@@ -93,13 +94,13 @@ def native_server(client, server, enabled, platform, templates=False):
         if platform == "windows" and command == "npx":
             command, args = "cmd.exe", ["/d", "/c", "npx", *args]
         result = {"command": command, "args": args}
-        if client == "claude":
+        if client in ("claude", "omp"):
             result["type"] = "stdio"
         elif client == "opencode":
             result = {"type": "local", "command": [command, *args]}
     else:
         result = {"url": server["url"]}
-        if client == "claude":
+        if client in ("claude", "omp"):
             result["type"] = "http"
         elif client == "opencode":
             result["type"] = "remote"
@@ -128,12 +129,12 @@ def native_server(client, server, enabled, platform, templates=False):
 
 
 def render_mcps(registry, platform, enable, disable, templates=False):
-    result = {client: {} for client in CLIENTS}
+    result = {client: {} for client in MCP_CLIENTS}
     for name, server in registry.items():
         enabled = (server.get("defaultEnabled", False) or name in enable) and name not in disable
         if enabled and not templates and (token_var := server.get("bearerTokenEnv")) and not os.environ.get(token_var):
             raise MissingEnvironmentError(f"{name} requires environment variable {token_var}; no value is written to config")
-        for client in CLIENTS:
+        for client in MCP_CLIENTS:
             # Claude has no equivalent of enabled=false in its server entries.
             if client == "claude" and not enabled:
                 continue
@@ -321,7 +322,18 @@ def main():
             if platform == "linux":
                 # Linux targets here are headless boxes and WSL: a visible browser has no display to open on.
                 desired.setdefault("browser", {})["headless"] = True
-            planned[target] = encode(target, merge(current, desired))
+            merged_config = merge(current, desired)
+            # omp 19.3 never reads ~/.claude; the leftover key only re-triggers its one-time migration prompt.
+            merged_config.pop("enabledProviders", None)
+            planned[target] = encode(target, merged_config)
+            # Registry servers replace same-named entries; local ones (gmail, ucsf-mail, talat) are kept.
+            mcp_path = client_root / "mcp.json"
+            mcp_config = load_config(mcp_path) if args.install and mcp_path.exists() else {}
+            servers = mcp_config.setdefault("mcpServers", {})
+            for name in registry:
+                servers.pop(name, None)
+            servers.update(mcps[client])
+            planned[mcp_path] = encode(mcp_path, mcp_config)
             # Repo extensions and rules are copied beside the live ones; herdr's managed extension is never touched.
             for source in sorted((ROOT / "config/omp/extensions").glob("*.ts")):
                 planned[client_root / "extensions" / source.name] = source.read_text(encoding="utf-8-sig")

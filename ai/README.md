@@ -77,7 +77,7 @@ rendering/installation. To preview macOS from Windows, use
 | `opencode/config/`, `package.json`, `skills/`, `themes/` | `~/.config/opencode/` | Reuse existing payload, merge main config and generated MCP entries |
 | `opencode/agent-skills/` | `~/.agents/skills/` | Deploy shared agent skills |
 | `plugins/<name>/` | Own `install.sh` (user level) | Cross-agent plugins: CLI + MCP server + shared skill, e.g. `repo-knowledge` |
-| `mcp/servers.json` | All four native MCP formats | One place to edit endpoint/command definitions |
+| `mcp/servers.json` | All five native MCP formats (omp: `~/.omp/agent/mcp.json`) | One place to edit endpoint/command definitions |
 | `mcp/templates/windows/`, `macos/` | Reference fragments | Generated skeletons; macOS form also works on Linux |
 | `inventory.json` | Documentation only | MCP/plugin names from the original machine |
 | `herdr/plugins/config/` | `<herdr config>/plugins/config/` | Radar and Memex plugin settings (Auto Title's `config.env` is synced from `herdr/config.env`); deployed by `herdr/install.sh` / `Install-HerdrConfig.ps1` |
@@ -98,9 +98,10 @@ ignores these overrides to make relocation predictable.
 Install merges imported preferences while preserving unknown settings. Managed
 registry server names are replaced completely, preventing stale headers/commands
 from surviving a server migration. Unknown MCP servers remain. Disabled servers
-are marked `enabled=false` in Codex/Grok/OpenCode; Claude's disabled managed entries
-are removed because it has no equivalent server flag. TOML comments/formatting are
-not preserved when its configuration is rewritten.
+are marked `enabled=false` in Codex/Grok/OpenCode/omp; Claude's disabled managed entries
+are removed because it has no equivalent server flag. omp's `enabledProviders` is removed
+on install: since omp 19.3 it no longer loads `~/.claude` and only triggers a migration prompt.
+TOML comments/formatting are not preserved when its configuration is rewritten.
 
 Before any changed destination is written, the entire change plan is backed up
 under `~/.local/state/ai-config/backups/<timestamp>/`. `files.json` records each
