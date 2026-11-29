@@ -24,6 +24,9 @@ command = "cmd.exe"
 args = ["/d", "/c", "npx", "-y", "@playwright/mcp@latest"]
 enabled = true
 
+[mcp_servers.playwright.env]
+PLAYWRIGHT_BROWSERS_PATH = "${PLAYWRIGHT_BROWSERS_PATH}"
+
 [mcp_servers.github]
 url = "https://api.githubcopilot.com/mcp/"
 enabled = false

@@ -20,7 +20,10 @@
         "-y",
         "@playwright/mcp@latest"
       ],
-      "type": "stdio"
+      "type": "stdio",
+      "env": {
+        "PLAYWRIGHT_BROWSERS_PATH": "${PLAYWRIGHT_BROWSERS_PATH}"
+      }
     }
   }
 }

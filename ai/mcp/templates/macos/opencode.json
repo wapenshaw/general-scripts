@@ -30,6 +30,9 @@
         "-y",
         "@playwright/mcp@latest"
       ],
+      "environment": {
+        "PLAYWRIGHT_BROWSERS_PATH": "{env:PLAYWRIGHT_BROWSERS_PATH}"
+      },
       "enabled": true
     },
     "github": {
