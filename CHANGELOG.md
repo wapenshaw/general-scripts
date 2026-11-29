@@ -2,6 +2,23 @@
 
 Notable changes to this personal workstation toolbox. Newest first.
 
+## 2026-11-29
+
+### Added
+
+- **`Update-Bun`** (`powershell/functions/Update-Bun.ps1`, supports `-WhatIf`) runs
+  `bun upgrade`, or Bun's installer when Bun is missing. It clears `PSModulePath` for the child:
+  `bun upgrade` extracts with Windows PowerShell 5.1, which otherwise loads PowerShell 7's
+  Archive module and fails with "Cannot find an overload for ExtractToDirectory".
+- **More storage under `Z:\Packages`.** `config/env/development.json` adds `BUN_INSTALL`
+  (Bun binary and globals in `bun/`), `DOTNET_CLI_HOME` (.NET global tools in
+  `dotnet/.dotnet/tools`), `HF_HOME`, `PUPPETEER_CACHE_DIR` and `PLAYWRIGHT_BROWSERS_PATH`, with
+  `bun/bin` and `dotnet/.dotnet/tools` on PATH. Existing .NET global tools must be reinstalled
+  after the change; Hugging Face, Puppeteer and Playwright data can be moved as-is.
+- **`Set-DevPackagePaths.ps1 -CleanPath`** also drops missing User PATH directories and the
+  per-user tool directories now under the root (`~/.bun/bin`, `~/.dotnet/tools`, `~/go/bin`,
+  `~/.cargo/bin`, WinGet's portable Bun).
+
 ## 2026-11-26
 
 ### Added

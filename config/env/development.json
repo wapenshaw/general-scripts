@@ -17,7 +17,12 @@
     "NUGET_PLUGINS_CACHE_PATH": ".nuget-plugins-cache",
     "PIP_CACHE_DIR": "python_cache",
     "POETRY_CACHE_DIR": ".poetry/cache",
+    "BUN_INSTALL": "bun",
     "BUN_INSTALL_CACHE_DIR": "bun/cache",
+    "DOTNET_CLI_HOME": "dotnet",
+    "HF_HOME": "huggingface",
+    "PLAYWRIGHT_BROWSERS_PATH": "ms-playwright",
+    "PUPPETEER_CACHE_DIR": "puppeteer",
     "TORCHINDUCTOR_CACHE_DIR": "torch/inductor",
     "PNPM_HOME": "pnpm/bin",
     "UV_CACHE_DIR": "uv_cache",
@@ -38,7 +43,7 @@
     "storeDir": "pnpm/store"
   },
   "pathVariables": ["PNPM_HOME", "UV_PYTHON_BIN_DIR", "UV_TOOL_BIN_DIR", "GOBIN"],
-  "pathDirectories": [".cargo/bin", ".gem/bin"],
+  "pathDirectories": [".cargo/bin", ".gem/bin", "bun/bin", "dotnet/.dotnet/tools"],
   "mavenRepository": ".m2/repository",
   "runtimes": {
     "nvmVersion": "2.0.0",

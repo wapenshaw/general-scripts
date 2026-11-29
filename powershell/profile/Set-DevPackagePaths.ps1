@@ -11,8 +11,10 @@
     Explicitly set User JAVA_HOME to an installed JDK. Omission preserves intentional
     User overrides, even when the java executable on Machine PATH uses another JDK.
 .PARAMETER CleanPath
-    Remove persisted VS developer-shell paths, obsolete pyenv entries and empty
-    entries from User PATH. Runtime installations and unrelated paths are retained.
+    Remove persisted VS developer-shell paths, obsolete pyenv entries, empty and
+    missing directories, and per-user tool directories now managed under the root
+    (~/.bun/bin, ~/.dotnet/tools, ~/go/bin, ~/.cargo/bin, WinGet's portable Bun)
+    from User PATH. Runtime installations and unrelated paths are retained.
 .PARAMETER RemoveMachineDuplicates
     Admin-only: remove Machine variables only when equal to the managed User value,
     and remove missing nvm directories from Machine PATH.
@@ -142,10 +144,13 @@ if (Test-Path -LiteralPath $pipIni) {
 
 $userPaths = @([Environment]::GetEnvironmentVariable('Path', 'User') -split ';' | Where-Object { $_ -and $_.Trim() })
 if ($CleanPath) {
+    $relocated = '(?i)^' + [regex]::Escape($HOME) + '\\(?:\.bun\\bin|\.dotnet\\tools|go\\bin|\.cargo\\bin)\\?$|[\\/]Oven-sh\.Bun_'
     $userPaths = @($userPaths | Where-Object {
         $_ -notmatch '(?i)[\\/]\.pyenv[\\/]|[\\/]mise[\\/]|[\\/]Author Software[\\/]nvm[\\/]+\.nodejs$' -and
         $_ -notmatch '(?i)[\\/]Microsoft Visual Studio[\\/].*(?:[\\/]VC[\\/]Tools[\\/]|[\\/]MSBuild[\\/]|[\\/]Team Tools[\\/]|[\\/]Common7[\\/](?:Tools|IDE)(?:[\\/]?$|[\\/]VC[\\/]VCPackages|[\\/]CommonExtensions|[\\/]Team Tools|[\\/]Extensions))' -and
-        $_ -notmatch '(?i)[\\/]Windows Kits[\\/]10[\\/]bin[\\/]|[\\/]Microsoft SDKs[\\/]Windows[\\/]v10\.0A[\\/]|[\\/]Microsoft\.NET[\\/]Framework[\\/]v4\.0\.30319'
+        $_ -notmatch '(?i)[\\/]Windows Kits[\\/]10[\\/]bin[\\/]|[\\/]Microsoft SDKs[\\/]Windows[\\/]v10\.0A[\\/]|[\\/]Microsoft\.NET[\\/]Framework[\\/]v4\.0\.30319' -and
+        [Environment]::ExpandEnvironmentVariables($_) -notmatch $relocated -and
+        (Test-Path -LiteralPath ([Environment]::ExpandEnvironmentVariables($_)) -PathType Container)
     })
     foreach ($name in @('PYENV', 'PYENV_HOME', 'PYENV_ROOT', 'UV_LINK_MODE')) { Set-ManagedVariable $name $null }
 }

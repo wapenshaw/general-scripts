@@ -15,7 +15,8 @@ and scripts without running a shell profile. Node belongs to nvm v2, Python to u
 and pnpm uses a standalone binary and global `config.yaml`. Corepack is not enabled.
 
 The manifest covers Cargo/Rustup, Go, Gradle, Maven, npm, pnpm, pip, uv, Poetry,
-NuGet, Bun and TorchInductor storage. Runtime directories and installed packages
+NuGet, Bun (binary, globals and cache), .NET global tools (`DOTNET_CLI_HOME`),
+Hugging Face, Puppeteer, Playwright and TorchInductor storage. Runtime directories and installed packages
 are persistent data; use each manager's cache command to clear disposable data.
 Vendor-managed IDEs and system SDKs retain their supported installation locations.
 
@@ -25,7 +26,8 @@ OS certificate store, so TLS-inspecting proxies work without `--system-certs`). 
 work shells use that CA bundle instead.
 
 `-CleanPath` removes legacy pyenv/mise and persisted Visual Studio developer-shell
-PATH additions. `-RemoveMachineDuplicates` requires elevation and removes only
+PATH additions, missing directories, and per-user tool directories now under the
+root (`~/.bun/bin`, `~/.dotnet/tools`, `~/go/bin`, `~/.cargo/bin`). `-RemoveMachineDuplicates` requires elevation and removes only
 matching or empty managed Machine variables and missing nvm paths. Other machine
 settings, secrets and application settings are retained. Changes and previous
 registry value types are saved under `%LOCALAPPDATA%\PowerShellSetup`.
