@@ -30,6 +30,7 @@
       "transport": "stdio",
       "command": "npx",
       "args": ["-y", "@playwright/mcp@latest"],
+      "passEnv": ["PLAYWRIGHT_BROWSERS_PATH"],
       "defaultEnabled": true,
       "observedIn": ["grok"]
     },

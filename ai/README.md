@@ -158,14 +158,19 @@ Options go under `pluginConfigs.<name>.options` in `settings.json`.
 | Microsoft Learn | Enabled | Imported from Grok; public documentation endpoint |
 | OpenAI Docs | Disabled | Public documentation endpoint; `--enable openai-docs` |
 | xAI Docs | Disabled | Imported from Grok; public documentation endpoint; `--enable xai-docs` |
-| Playwright | Enabled | Node/npx required; `--disable playwright` to skip |
+| Playwright | Enabled | Node/npx required; `--disable playwright` to skip. Gets `PLAYWRIGHT_BROWSERS_PATH` (`passEnv`) so browsers stay in the configured store |
 | GitHub | Disabled | `--enable github`; `GITHUB_PERSONAL_ACCESS_TOKEN` required |
 | repo-knowledge | Not managed | Local stdio server from [plugins/repo-knowledge](plugins/repo-knowledge/README.md); its `install.sh` registers it with each client, and the setup script neither renders nor removes that entry (`externallyManaged`). `--enable repo-knowledge` writes it for clients the plugin does not cover |
 
 `--enable` and `--disable` override registry defaults for that invocation. To make
 selection persistent across reinstalls, edit `defaultEnabled` in the registry.
 Context7's optional header is omitted at render/install time if its environment
-variable is absent. No environment **values** are embedded in generated configs.
+variable is absent. Secrets are never embedded: tokens and headers stay as
+environment references. The exception is a stdio server's `passEnv` list
+(non-secret paths only): MCP hosts can start stdio servers with a reduced
+environment, so install writes this machine's value of each listed variable into
+the server's `env` (OpenCode: `environment`), skipping unset ones; tracked
+templates show `${VAR}` references.
 
 GitHub now uses the [official remote MCP](https://github.com/github/github-mcp-server),
 replacing the older npm server in the previous OpenCode payload. Authentication

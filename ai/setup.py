@@ -98,6 +98,16 @@ def native_server(client, server, enabled, platform, templates=False):
             result["type"] = "stdio"
         elif client == "opencode":
             result = {"type": "local", "command": [command, *args]}
+        # MCP hosts may start stdio servers with a reduced environment; pass the
+        # named variables explicitly. Installs write this machine's values (unset
+        # ones are skipped); templates show references instead.
+        pass_env = {
+            var: ("{env:" + var + "}" if client == "opencode" else "${" + var + "}") if templates else os.environ[var]
+            for var in server.get("passEnv", [])
+            if templates or os.environ.get(var)
+        }
+        if pass_env:
+            result["environment" if client == "opencode" else "env"] = pass_env
     else:
         result = {"url": server["url"]}
         if client in ("claude", "omp"):
