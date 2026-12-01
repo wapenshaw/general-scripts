@@ -9,7 +9,9 @@
       1. Ensure winget (App Installer) is available; try a repair if missing
       2. Install the curated winget packages via Install-Essentials.ps1
       3. Deploy the modular PowerShell profile via Install-Profile.ps1
-      4. Install omp (oh-my-pi) with its official installer, or update it
+      4. Deploy the split SSH config and VS Code Remote-SSH host file via
+         Install-SshConfig.ps1
+      5. Install omp (oh-my-pi) with its official installer, or update it
          (functions/Update-Omp.ps1); omp has no winget package
 
     Each step continues after a failure so a missing package never blocks the
@@ -30,6 +32,10 @@
 
 .PARAMETER SkipProfile
     Skip profile deploy; only install winget packages.
+
+.PARAMETER SkipSsh
+    Skip deploying ~/.ssh/config, ~/.ssh/config.d/hosts and the VS Code
+    remote.SSH.configFile setting.
 
 .PARAMETER StarshipTheme
     Explicit Starship theme override. Omission preserves an existing theme.
@@ -61,6 +67,7 @@ param(
     [switch]$Assurant,
     [switch]$SkipPackages,
     [switch]$SkipProfile,
+    [switch]$SkipSsh,
     [string]$StarshipTheme,
     [switch]$List
 )
@@ -70,6 +77,7 @@ $ErrorActionPreference = 'Continue'
 $RepoRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $EssentialsScript = Join-Path $PSScriptRoot 'Install-Essentials.ps1'
 $ProfileScript = Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'profile') 'Install-Profile.ps1'
+$SshScript = Join-Path $PSScriptRoot 'Install-SshConfig.ps1'
 $OmpScript = Join-Path (Join-Path (Split-Path -Parent $PSScriptRoot) 'functions') 'Update-Omp.ps1'
 
 function Write-Step {
@@ -152,6 +160,7 @@ if (-not (Test-IsAdmin)) {
 
 $packageFailed = $false
 $profileFailed = $false
+$sshFailed = $false
 $ompFailed = $false
 
 if (-not $SkipPackages) {
@@ -213,6 +222,25 @@ if (-not $SkipProfile) {
     Write-Step "Skipping PowerShell profile (-SkipProfile)"
 }
 
+if (-not $SkipSsh) {
+    Write-Step "SSH config"
+
+    if (-not (Test-Path -LiteralPath $SshScript)) {
+        Write-WarnStep "Install-SshConfig.ps1 missing at $SshScript"
+        $sshFailed = $true
+    } else {
+        try {
+            & $SshScript
+            Write-Ok "SSH config deployed"
+        } catch {
+            Write-WarnStep "Install-SshConfig.ps1 failed: $($_.Exception.Message)"
+            $sshFailed = $true
+        }
+    }
+} else {
+    Write-Step "Skipping SSH config (-SkipSsh)"
+}
+
 Write-Step "omp (oh-my-pi)"
 
 if (-not (Test-Path -LiteralPath $OmpScript)) {
@@ -246,10 +274,11 @@ Write-Host "  - Set-DevPackagePaths.ps1 (desired storage manifest)"
 Write-Host "  - Install-NodeToolchain.ps1 and uv Python/tool setup"
 Write-Host "  - Registry / network / shutdown tweaks"
 
-if ($packageFailed -or $profileFailed -or $ompFailed) {
+if ($packageFailed -or $profileFailed -or $sshFailed -or $ompFailed) {
     Write-Host ""
     if ($packageFailed) { Write-WarnStep "Package step reported problems" }
     if ($profileFailed) { Write-WarnStep "Profile step reported problems" }
+    if ($sshFailed) { Write-WarnStep "SSH config step reported problems" }
     if ($ompFailed) { Write-WarnStep "omp step reported problems" }
     exit 1
 }

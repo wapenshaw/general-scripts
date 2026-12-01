@@ -107,11 +107,11 @@ See [the shell setup guide](../powershell/profile/README.md).
 
 ### 7. Apps via winget
 
-From an elevated PowerShell 7 session, either run the one-shot workstation installer (packages, the profile from step 8.1, and omp via its official installer since it has no winget package):
+From an elevated PowerShell 7 session, either run the one-shot workstation installer (packages, the profile from step 8.1, the SSH config, and omp via its official installer since it has no winget package):
 
 ```powershell
 Z:\Personal\general-scripts\powershell\tools\Install-Workstation.ps1
-# optional: -Assurant    -SkipPackages    -SkipProfile    -StarshipTheme nordic
+# optional: -Assurant    -SkipPackages    -SkipProfile    -SkipSsh    -StarshipTheme nordic
 ```
 
 or install packages only:
@@ -130,6 +130,8 @@ The script:
 - is idempotent - `winget` skips packages that are already installed at the requested version.
 
 For a list of what would be installed: `Install-Essentials.ps1 -List`.
+
+The SSH step (`powershell\tools\Install-SshConfig.ps1`, also runnable alone) copies `config/ssh/config` to `~/.ssh/config` and `config/ssh/config.d/hosts` to `~/.ssh/config.d/hosts`, then sets VS Code's `remote.SSH.configFile` to the hosts file. The Remote-SSH picker then lists only real machines, while `ssh` and git still see the `github-*` key aliases through `Include`. Add new machines to `config.d/hosts` and git-only aliases to `config`. Existing files that differ from the repo are kept with a warning; run the script with `-Force` to replace them (originals are backed up as `*.bak-<timestamp>`). Private keys are not in the repo; restore them into `~/.ssh` yourself.
 
 **Close and reopen Terminal** after this step so the new shims (`starship`, `zoxide`, `fzf`, etc.) are on `PATH`. Step 8.1 below depends on `starship` and `zoxide` being available — if any of these failed to install, fix them before continuing.
 

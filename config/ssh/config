@@ -1,0 +1,32 @@
+# ~/.ssh/config — deployed by powershell/tools/Install-SshConfig.ps1.
+# Remote machines live in config.d/hosts so VS Code Remote-SSH (remote.SSH.configFile)
+# lists only them; git key aliases below stay out of its host picker.
+Include config.d/hosts
+
+Host *
+  AddKeysToAgent yes
+  IdentityAgent //./pipe/openssh-ssh-agent
+
+Host github-assurant
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_assurant
+  IdentitiesOnly yes
+
+Host github-personal
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_personal
+  IdentitiesOnly yes
+
+Host github-sycomp
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_sycomp
+  IdentitiesOnly yes
+
+# Host ado-pinion
+#   HostName ssh.dev.azure.com
+#   User git
+#   IdentityFile ~/.ssh/id_rsa_pinion
+#   IdentitiesOnly yes

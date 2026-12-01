@@ -1,0 +1,26 @@
+# ~/.ssh/config.d/hosts — remote machines only; deployed by Install-SshConfig.ps1.
+# VS Code Remote-SSH reads this file directly (ssh -F), so it repeats the agent settings.
+# ~/.ssh/config includes it, so plain ssh sees these hosts too.
+
+Host *
+  AddKeysToAgent yes
+  IdentityAgent //./pipe/openssh-ssh-agent
+
+Host santa
+  HostName santa.local
+  User heaton
+  IdentityFile ~/.ssh/id_rsa_santa
+  IdentitiesOnly yes
+
+Host lanaya
+  HostName 10.10.1.30
+  User siddharth
+  IdentityFile ~/.ssh/id_ed25519_mac
+  IdentitiesOnly yes
+  ForwardAgent yes
+
+Host xx530v
+  HostName 10.10.1.1
+  User user
+  IdentityFile ~/.ssh/id_ed25519_xx530v
+  IdentitiesOnly yes
