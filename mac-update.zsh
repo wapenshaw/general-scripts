@@ -260,6 +260,7 @@ Examples:
 Routine behavior:
   - Checks for available macOS updates.
   - Updates and upgrades Homebrew packages.
+  - Reports installed casks whose apps were deleted outside Homebrew.
   - Moves Claude Code and Codex off Homebrew casks to their standalone
     installers, then runs claude update and codex update.
   - Installs omp (oh-my-pi) with its official installer when missing, otherwise
@@ -415,6 +416,47 @@ if command_exists brew; then
 	run_step \
 		"Clean old Homebrew packages and cached downloads" \
 		brew cleanup
+
+	print
+	info "Checking for casks whose apps were deleted outside Homebrew"
+
+	# Deleting an app from /Applications leaves Homebrew's record, so `brew upgrade`
+	# reinstalls it on the next release. Report only: uninstall stanzas can need sudo.
+	# shortcut: checks app and absolute binary artifacts only; pkg-only casks such as
+	# windows-app are not checked, extend with their pkgutil receipts if one goes stale.
+	if command_exists jq; then
+		typeset -a ORPHAN_CASKS
+		ORPHAN_CASKS=()
+
+		while IFS=$'\t' read -r cask_token cask_paths; do
+			[[ -z "$cask_token" ]] && continue
+			cask_present=false
+			for cask_path in "${(@s:|:)cask_paths}"; do
+				[[ -e "$cask_path" ]] && { cask_present=true; break; }
+			done
+			[[ "$cask_present" == false ]] && ORPHAN_CASKS+=("$cask_token")
+		done < <(brew info --cask --installed --json=v2 2>/dev/null | jq -r '
+			.casks[]
+			| .token as $t
+			| [.artifacts[]
+				| ((.app? // empty) | ((map(objects | .target) | first) // .[0])
+					| if startswith("/") then . else "/Applications/" + . end),
+				  ((.binary? // empty) | .[0] | select(startswith("/")))]
+			| select(length > 0)
+			| "\($t)\t\(join("|"))"')
+
+		if ((${#ORPHAN_CASKS[@]} > 0)); then
+			warning "Installed casks whose apps are missing: ${ORPHAN_CASKS[*]}"
+			print "Remove their Homebrew records (add --zap to also delete app data):"
+			print "  brew uninstall --cask --force ${ORPHAN_CASKS[*]}"
+			add_warning "Casks whose apps were deleted outside Homebrew"
+		else
+			success "Every installed cask still has its app"
+		fi
+	else
+		warning "jq is unavailable; skipping the missing-app cask check"
+		add_warning "Missing-app cask check skipped (no jq)"
+	fi
 
 	print
 	info "Checking Homebrew ownership of uv"
