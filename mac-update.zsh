@@ -422,40 +422,40 @@ if command_exists brew; then
 
 	# Deleting an app from /Applications leaves Homebrew's record, so `brew upgrade`
 	# reinstalls it on the next release. Report only: uninstall stanzas can need sudo.
-	# shortcut: checks app and absolute binary artifacts only; pkg-only casks such as
-	# windows-app are not checked, extend with their pkgutil receipts if one goes stale.
-	if command_exists jq; then
-		typeset -a ORPHAN_CASKS
-		ORPHAN_CASKS=()
+	# Judge by the installed version's Caskroom links (brew creates one per moved app),
+	# not the current cask definition, whose app name or location may have changed.
+	typeset CASKROOM="$(brew --caskroom 2>/dev/null)"
+	typeset -a MISSING_APP_CASKS UNVERIFIED_CASKS CASK_FIELDS CASK_LINKS
+	MISSING_APP_CASKS=()
+	UNVERIFIED_CASKS=()
 
-		while IFS=$'\t' read -r cask_token cask_paths; do
-			[[ -z "$cask_token" ]] && continue
-			cask_present=false
-			for cask_path in "${(@s:|:)cask_paths}"; do
-				[[ -e "$cask_path" ]] && { cask_present=true; break; }
-			done
-			[[ "$cask_present" == false ]] && ORPHAN_CASKS+=("$cask_token")
-		done < <(brew info --cask --installed --json=v2 2>/dev/null | jq -r '
-			.casks[]
-			| .token as $t
-			| [.artifacts[]
-				| ((.app? // empty) | ((map(objects | .target) | first) // .[0])
-					| if startswith("/") then . else "/Applications/" + . end),
-				  ((.binary? // empty) | .[0] | select(startswith("/")))]
-			| select(length > 0)
-			| "\($t)\t\(join("|"))"')
+	while read -rA CASK_FIELDS; do
+		((${#CASK_FIELDS[@]} < 2)) && continue
+		CASK_LINKS=("$CASKROOM/${CASK_FIELDS[1]}/${CASK_FIELDS[-1]}"/*(N@))
 
-		if ((${#ORPHAN_CASKS[@]} > 0)); then
-			warning "Installed casks whose apps are missing: ${ORPHAN_CASKS[*]}"
-			print "Remove their Homebrew records (add --zap to also delete app data):"
-			print "  brew uninstall --cask --force ${ORPHAN_CASKS[*]}"
-			add_warning "Casks whose apps were deleted outside Homebrew"
-		else
-			success "Every installed cask still has its app"
+		if ((${#CASK_LINKS[@]} == 0)); then
+			UNVERIFIED_CASKS+=("${CASK_FIELDS[1]}")
+			continue
 		fi
+
+		cask_present=false
+		for cask_link in "${CASK_LINKS[@]}"; do
+			[[ -e "$cask_link" ]] && { cask_present=true; break; }
+		done
+		[[ "$cask_present" == false ]] && MISSING_APP_CASKS+=("${CASK_FIELDS[1]}")
+	done < <(brew list --cask --versions 2>/dev/null)
+
+	if ((${#MISSING_APP_CASKS[@]} > 0)); then
+		warning "Installed casks whose apps are missing: ${MISSING_APP_CASKS[*]}"
+		print "Remove their Homebrew records (add --zap to also delete app data):"
+		print "  brew uninstall --cask --force ${MISSING_APP_CASKS[*]}"
+		add_warning "Casks whose apps were deleted outside Homebrew"
 	else
-		warning "jq is unavailable; skipping the missing-app cask check"
-		add_warning "Missing-app cask check skipped (no jq)"
+		success "Every cask with an app link still has its app"
+	fi
+
+	if ((${#UNVERIFIED_CASKS[@]} > 0)); then
+		info "Not verified (no app link, e.g. pkg installers): ${UNVERIFIED_CASKS[*]}"
 	fi
 
 	print
