@@ -1,0 +1,220 @@
+{
+  "windhawkVersion": "1.7.3",
+  "app": {
+    "AlwaysCompileModsLocally": 1,
+    "DisableToolkitHotkey": 0,
+    "DontAutoShowToolkit": 0,
+    "HideTrayIcon": 0,
+    "Language": "en",
+    "LoggingVerbosity": 0,
+    "ModTasksDialogDelay": 2000,
+    "SafeMode": 0
+  },
+  "engine": {
+    "Exclude": "",
+    "Include": "",
+    "InjectIntoCriticalProcesses": 0,
+    "InjectIntoGames": 0,
+    "InjectIntoIncompatiblePrograms": 0,
+    "LoggingVerbosity": 0,
+    "ThreadAttachExempt": ""
+  },
+  "mods": {
+    "alt-tab-per-monitor": {
+      "version": "1.2.1",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "altTabLocation": "cursor",
+        "altTabWindows": "cursorMonitor",
+        "winAltTabLocation": "cursor",
+        "winAltTabWindows": "allMonitors"
+      }
+    },
+    "file-explorer-remove-suffixes": {
+      "version": "1.1.1",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "suffixRemovalMode": "universal",
+        "suffixRules[0].processIdentifier": "",
+        "suffixRules[0].replace": "",
+        "suffixRules[0].search": ""
+      }
+    },
+    "hide-home-gallery-explorer": {
+      "version": "0.3",
+      "disabled": true,
+      "options": {},
+      "settings": {
+        "hide.caseSensitive": 0,
+        "hide.customEnabled": 0,
+        "hide.customList": "",
+        "hide.customText": "",
+        "hide.gallery": 1,
+        "hide.galleryText": "Gallery",
+        "hide.home": 1,
+        "hide.homeText": "Home",
+        "hide.matchMode": "exact",
+        "hide.onedrive": 1,
+        "hide.onedriveText": "OneDrive",
+        "timing.initialDelayMs": 0,
+        "timing.scanIntervalMs": 300
+      }
+    },
+    "taskbar-auto-hide-per-monitor": {
+      "version": "1.0.3",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "monitors[0].autoHideDisabled": 0,
+        "monitors[0].monitor": 1,
+        "monitors[0].monitorInterfaceName": "",
+        "monitors[1].autoHideDisabled": 1,
+        "monitors[1].monitor": 2
+      }
+    },
+    "taskbar-auto-hide-speed": {
+      "version": "1.2",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "frameRate": 90,
+        "hideEasing": "sameAsShow",
+        "hideSpeedup": 250,
+        "oldTaskbarOnWin11": 0,
+        "showEasing": "linear",
+        "showSpeedup": 250,
+        "vsync": 1
+      }
+    },
+    "taskbar-autohide-better": {
+      "version": "1.2",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "delay": 1500
+      }
+    },
+    "taskbar-clock-customization": {
+      "version": "1.8.1",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "BottomLine": "FL %time_tz1% | NO %time_tz2%",
+        "DataCollection.DiskMetricsFixedDecimals": -1,
+        "DataCollection.DiskMetricsFormat": "sameAsNetwork",
+        "DataCollection.GpuAdapterName": "",
+        "DataCollection.NetworkAdapterName": "",
+        "DataCollection.NetworkMetricsFixedDecimals": -1,
+        "DataCollection.NetworkMetricsFormat": "mbs",
+        "DataCollection.PercentageFormat": "spacePaddingAndSymbol",
+        "DataCollection.UpdateInterval": 1,
+        "DateFormat": "dd ddd',' MMM",
+        "DateLocale": "",
+        "DateStyle.CharacterSpacing": 0,
+        "DateStyle.FontFamily": "",
+        "DateStyle.FontSize": 16,
+        "DateStyle.FontStretch": "",
+        "DateStyle.FontStyle": "",
+        "DateStyle.FontWeight": "",
+        "DateStyle.Hidden": 0,
+        "DateStyle.LineHeight": 0,
+        "DateStyle.TextAlignment": "",
+        "DateStyle.TextColor": "",
+        "Height": 60,
+        "MaxWidth": 0,
+        "MediaPlayer.IgnoredPlayers[0]": "",
+        "MediaPlayer.MaxLength": 28,
+        "MediaPlayer.MediaInfoFormat": "%media_artist% - %media_title%",
+        "MediaPlayer.NoMediaText": "No media",
+        "MediaPlayer.RemoveBrackets": 0,
+        "MiddleLine": "%weekday%",
+        "ShowSeconds": 0,
+        "TextSpacing": 0,
+        "TimeFormat": "HH':'mm",
+        "TimeStyle.CharacterSpacing": 0,
+        "TimeStyle.FontFamily": "",
+        "TimeStyle.FontSize": 18,
+        "TimeStyle.FontStretch": "",
+        "TimeStyle.FontStyle": "",
+        "TimeStyle.FontWeight": "",
+        "TimeStyle.Hidden": 0,
+        "TimeStyle.LineHeight": 0,
+        "TimeStyle.TextAlignment": "",
+        "TimeStyle.TextColor": "",
+        "TimeZones[0]": "Eastern Standard Time",
+        "TimeZones[1]": "Central European Standard Time",
+        "TooltipLine": "%web1_full%",
+        "TooltipLineMode": "append",
+        "TopLine": "%time% | %date% ",
+        "WebContentWeatherFormat": "%c 🌡️%t 🌬️%w",
+        "WebContentWeatherLocation": "",
+        "WebContentWeatherUnits": "metric",
+        "WebContentsItems[0].BlockStart": "<item>",
+        "WebContentsItems[0].ContentMode": "xmlHtml",
+        "WebContentsItems[0].End": "</title>",
+        "WebContentsItems[0].MaxLength": 28,
+        "WebContentsItems[0].SearchReplace[0].Replace": "",
+        "WebContentsItems[0].SearchReplace[0].Search": "",
+        "WebContentsItems[0].Start": "<title>",
+        "WebContentsItems[0].Url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+        "WebContentsUpdateInterval": 10,
+        "WeekdayFormat": "ddd",
+        "WeekdayFormatCustom": "Sun, Mon, Tue, Wed, Thu, Fri, Sat",
+        "Width": 180,
+        "oldTaskbarOnWin11": 0
+      }
+    },
+    "taskbar-dock-animation": {
+      "version": "1.9.2",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "AnimationType": 0,
+        "BounceDelay": 5000,
+        "DisableBounce": 1,
+        "DisableVerticalBounce": 1,
+        "EffectRadius": 32,
+        "ExcludeSystemButtonsMode": 3,
+        "FocusDuration": 150,
+        "LerpSpeed": 80,
+        "MaxScale": 160,
+        "MirrorForTopTaskbar": 0,
+        "SpacingFactor": 10,
+        "TaskbarLabelsMode": 0
+      }
+    },
+    "taskbar-tray-system-icon-tweaks": {
+      "version": "1.3.2",
+      "disabled": true,
+      "options": {},
+      "settings": {
+        "grayscaleBatteryIcon": 0,
+        "hideBatteryIcon": 0,
+        "hideBellIcon": "never",
+        "hideGeolocationIcon": 0,
+        "hideLanguageBar": 0,
+        "hideLanguageSupplementaryIcons": 0,
+        "hideMicrophoneIcon": 0,
+        "hideNetworkIcon": 0,
+        "hideRecallIcon": 0,
+        "hideStudioEffectsIcon": 0,
+        "hideVolumeIcon": 0,
+        "showDesktopButtonWidth": 12
+      }
+    },
+    "win-d-per-monitor": {
+      "version": "1.5.260416",
+      "disabled": false,
+      "options": {},
+      "settings": {
+        "ignoreRules[0].className": "",
+        "ignoreRules[0].title": "",
+        "ignoreTopmostNoTitleBarWindows": 1,
+        "minWindowSize": 100
+      }
+    }
+  },
+  "filtered": []
+}

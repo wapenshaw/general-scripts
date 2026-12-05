@@ -15,7 +15,8 @@ Personal Windows 11 post-install + dev-environment toolbox. No build system, no 
 - `macos/`, `linux/` (incl. `Brewfile`), `mac-update.zsh`, `linux-update.zsh` — platform bootstraps and Mac/Linux(WSL) maintenance; Windows bootstrap is `powershell/tools/Install-Workstation.ps1`
 - `config/env/` — desired development storage manifest (`development.json`), directory documentation and historical environment snapshots
 - `config/ssh/` — Windows SSH client config: `config` (git key aliases, includes `config.d/hosts`) and `config.d/hosts` (remote machines, used by VS Code Remote-SSH); deployed by `powershell/tools/Install-SshConfig.ps1`
-- `ai/` — portable AI workspace and client configs: Claude (incl. local plugins in `ai/config/claude/plugins/`), Codex, Grok, OpenCode (`ai/opencode/`), Herdr (`ai/herdr/`), status lines, and shared MCP registry; uv-managed Python generates Windows/macOS client configs
+- `config/windhawk/` — Windhawk backup: `windhawk.json` (app/engine settings, installed mods with enabled state and settings) and `mods/*.wh.cpp` sources; `powershell/tools/Export-WindhawkConfig.ps1` writes it, `Import-WindhawkConfig.ps1` restores settings (`-Apply`, elevated)
+- `ai/` — portable AI workspace and client configs: Claude (incl. local plugins in `ai/config/claude/plugins/`), Codex, Grok, OpenCode (`ai/opencode/`), Herdr (`ai/herdr/`), Tern terminal settings and themes (`ai/tern/`), status lines, and shared MCP registry; uv-managed Python generates Windows/macOS client configs
 - `starship/`, `fonts/`, `windows-terminal/`, `extensions/`, `icons/` — config/asset payloads
 - `registry-tweaks/` — paired `dos/` + `undos/` `.reg` files
 - `er605-openwrt/` — TP-Link ER605 v2 `rigwarl` (OpenWrt switch + Tailscale router): docs and router-side setup scripts

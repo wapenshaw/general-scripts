@@ -214,6 +214,7 @@ These are the repo scripts that need to run once on a fresh box, in this order. 
 > - `powershell\system\Disable-WebSearch.ps1` — disables web results in Windows Search via three `HKLM\...\Windows Search` policy DWORDs. There is no equivalent `.reg` file under `registry-tweaks/dos\`, so this is the only way to apply it. *Admin required.*
 > - `powershell\system\fontcache.bat` — rebuilds the Windows font cache. Run from an elevated `cmd.exe` after installing any custom terminal font. *Admin required.*
 > - `powershell\functions\Install-Font.ps1` / `Set-KeyboardLayout.ps1` — these are profile functions, not standalone scripts. After step 8.1 + 9, run `Install-Fonts -fontFolders <path>` or `skl` from any PowerShell window.
+> - `powershell\tools\Import-WindhawkConfig.ps1` — restores Windhawk settings and mod settings from `config/windhawk/` after you install Windhawk (`winget install RamenSoftware.Windhawk`) and the listed mods. Previews unless `-Apply`. See [config/windhawk/README.md](../config/windhawk/README.md). *Admin required for `-Apply`.*
 
 ### 9. Restart PowerShell (and reboot once at the end)
 

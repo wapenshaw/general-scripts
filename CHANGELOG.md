@@ -2,6 +2,15 @@
 
 Notable changes to this personal workstation toolbox. Newest first.
 
+## 2026-12-01
+
+### Added
+
+- **Windhawk backup** (`config/windhawk/`). `Export-WindhawkConfig.ps1` saves Windhawk's settings
+  and every installed mod's enabled state, settings and source; `Import-WindhawkConfig.ps1` previews
+  and, with `-Apply` (elevated), restores them onto mods installed from Windhawk. See
+  `config/windhawk/README.md`.
+
 ## 2026-11-29
 
 ### Added
