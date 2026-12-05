@@ -260,6 +260,7 @@ Examples:
 Routine behavior:
   - Checks for available macOS updates.
   - Updates and upgrades Homebrew packages.
+  - Reports installed casks whose apps were deleted outside Homebrew.
   - Moves Claude Code and Codex off Homebrew casks to their standalone
     installers, then runs claude update and codex update.
   - Installs omp (oh-my-pi) with its official installer when missing, otherwise
@@ -415,6 +416,47 @@ if command_exists brew; then
 	run_step \
 		"Clean old Homebrew packages and cached downloads" \
 		brew cleanup
+
+	print
+	info "Checking for casks whose apps were deleted outside Homebrew"
+
+	# Deleting an app from /Applications leaves Homebrew's record, so `brew upgrade`
+	# reinstalls it on the next release. Report only: uninstall stanzas can need sudo.
+	# Judge by the installed version's Caskroom links (brew creates one per moved app),
+	# not the current cask definition, whose app name or location may have changed.
+	typeset CASKROOM="$(brew --caskroom 2>/dev/null)"
+	typeset -a MISSING_APP_CASKS UNVERIFIED_CASKS CASK_FIELDS CASK_LINKS
+	MISSING_APP_CASKS=()
+	UNVERIFIED_CASKS=()
+
+	while read -rA CASK_FIELDS; do
+		((${#CASK_FIELDS[@]} < 2)) && continue
+		CASK_LINKS=("$CASKROOM/${CASK_FIELDS[1]}/${CASK_FIELDS[-1]}"/*(N@))
+
+		if ((${#CASK_LINKS[@]} == 0)); then
+			UNVERIFIED_CASKS+=("${CASK_FIELDS[1]}")
+			continue
+		fi
+
+		cask_present=false
+		for cask_link in "${CASK_LINKS[@]}"; do
+			[[ -e "$cask_link" ]] && { cask_present=true; break; }
+		done
+		[[ "$cask_present" == false ]] && MISSING_APP_CASKS+=("${CASK_FIELDS[1]}")
+	done < <(brew list --cask --versions 2>/dev/null)
+
+	if ((${#MISSING_APP_CASKS[@]} > 0)); then
+		warning "Installed casks whose apps are missing: ${MISSING_APP_CASKS[*]}"
+		print "Remove their Homebrew records (add --zap to also delete app data):"
+		print "  brew uninstall --cask --force ${MISSING_APP_CASKS[*]}"
+		add_warning "Casks whose apps were deleted outside Homebrew"
+	else
+		success "Every cask with an app link still has its app"
+	fi
+
+	if ((${#UNVERIFIED_CASKS[@]} > 0)); then
+		info "Not verified (no app link, e.g. pkg installers): ${UNVERIFIED_CASKS[*]}"
+	fi
 
 	print
 	info "Checking Homebrew ownership of uv"
