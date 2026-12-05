@@ -1,0 +1,106 @@
+@import "titanium";
+
+/* Ayu Dark, matching herdr's [theme.custom] in ai/herdr/config.toml. */
+:root {
+	color-scheme: dark;
+
+	--page: #090b11;
+	--tv-bg: #0b0e14;
+	--tv-fg: #bfbdb6;
+	--tv-cur: #e6b450;
+	--tv-cur-ink: #0b0e14;
+	--tv-sel-a: #1b3a5b;
+	--tv-sel-b: #1b3a5b;
+
+	--ink: #bfbdb6;
+	--t1: #bfbdb6;
+	--t4: #686868;
+	--accent: #53bdfa;
+	--ok: #7fd962;
+	--warn: #f9af4f;
+	--bad: #ea6c73;
+
+	--ansi0: #11151c;
+	--ansi1: #ea6c73;
+	--ansi2: #7fd962;
+	--ansi3: #f9af4f;
+	--ansi4: #53bdfa;
+	--ansi5: #cda1fa;
+	--ansi6: #90e1c6;
+	--ansi7: #c7c7c7;
+	--ansi8: #686868;
+	--ansi9: #f07178;
+	--ansi10: #aad94c;
+	--ansi11: #ffb454;
+	--ansi12: #59c2ff;
+	--ansi13: #d2a6ff;
+	--ansi14: #95e6cb;
+	--ansi15: #ffffff;
+}
+
+/* Tighter Spine chat: Tern has no setting for these (defaults: pad up to 40px, pad-y 28px, gap 18px, gutter 40px). */
+.sf-chat-spine.sf-main {
+	--sp-pad: 12px;
+	--sp-pad-y: 12px;
+	--sp-gap: 12px;
+	--sp-gutter: 32px;
+}
+
+/* One rail marker size: avatars, tool and step icons, section dots and spinners all use
+   --sp-disc (defaults mix 28px discs, 20px icons and 14px dots), centred on the rail.
+   Work rows get the same 32px pitch so the markers sit evenly spaced. */
+.sf-chat-spine.sf-main {
+	--sp-disc: 24px;
+	--sp-dot: var(--sp-disc);
+	--sp-row: 32px;
+}
+.sf-chat-spine.sf-main > [data-role^='omp.assistant'] > .sf-md::before {
+	line-height: var(--sp-disc);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.sf-chat-spine.sf-main > [data-role^='omp.assistant'] > .sf-md::after {
+	height: var(--sp-disc);
+	line-height: var(--sp-disc);
+}
+.sf-chat-spine.sf-main .sf-work-head {
+	min-height: var(--sp-row);
+}
+.sf-chat-spine.sf-main .sf-work-head::before {
+	top: calc((var(--sp-row) - var(--sp-disc)) / 2);
+}
+.sf-chat-spine .sf-work-line > .sf-work-row {
+	min-height: var(--sp-row);
+}
+.sf-chat-spine .sf-work-line > .sf-work-row > .sf-work-ic,
+.sf-chat-spine.sf-main > .sf-work .sf-section[data-role='omp.thinking.live'] .sf-spinner {
+	left: calc(-1 * var(--sp-gutter));
+	top: calc((var(--sp-row) - var(--sp-disc)) / 2);
+	width: var(--sp-disc);
+	height: var(--sp-disc);
+	box-shadow: inset 0 0 0 1px var(--l2);
+}
+/* Access badge on the disc's edge instead of hanging off its corner. */
+.sf-chat-spine .sf-work-row > .sf-work-ic[data-access]::after {
+	right: 0;
+	bottom: 0;
+}
+.sf-chat-spine.sf-main
+	> .sf-work-inline
+	.sf-section[data-role='omp.thinking']
+	> .sf-section-body
+	> .sf-rail
+	> .sf-step
+	> .sf-step-ic,
+.sf-chat-spine.sf-main
+	> *
+	> .sf-section.sf-work-inline[data-role='omp.thinking']
+	> .sf-section-body
+	> .sf-rail
+	> .sf-step
+	> .sf-step-ic {
+	left: calc(var(--sf-step-x) - var(--sp-disc) / 2);
+	top: calc(var(--sf-step-mid) - var(--sp-disc) / 2);
+	width: var(--sp-disc);
+	height: var(--sp-disc);
+	box-shadow: inset 0 0 0 1px var(--l2);
+}

@@ -88,6 +88,7 @@ rendering/installation. To preview macOS from Windows, use
 | `config/omp/rules/*.md` | `~/.omp/agent/rules/` (or `$PI_CODING_AGENT_DIR/rules/`) | Copied as-is; listed by description (office documents, comments) and read on demand. Project files keep only project-specific rules |
 | `herdr/memex/config.toml` | `~/.memex/config.toml` | Local indexing and resume settings (macOS/Linux; Memex has no Windows build); deployed by `herdr/install.sh` |
 | `herdr/wsl/` | Manual WSL Herdr overlay | Ayu Dark config, Radar layout and recovery patches; see [herdr/wsl/README.md](herdr/wsl/README.md) |
+| `tern/settings.json`, `tern/themes/*.css` | `<Tern config>/settings.json`, `<Tern config>/themes/` | Tern terminal set up like Herdr (keys, Ayu Dark, vertical tabs); repo keys merged over the live file by `tern/Install-TernConfig.ps1`, refreshed by `Backup-TernConfig.ps1`. See [tern/README.md](tern/README.md) |
 | `wsl/` | Manual WSL Claude/Copilot references | Apply requested settings with `AGENTS.md`; not part of the portable installer |
 
 Environment overrides `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `GROK_HOME`,
