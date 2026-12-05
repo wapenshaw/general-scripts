@@ -12,7 +12,7 @@ readings for personal devices.
 | TITAN RTX 5080 (Gigabyte, VBIOS 98.03.3b.40.11) | [mVolt+ and Afterburner tuning, applied undervolt, community tips and change log](titan/rtx-5080/README.md) |
 | iQOO 12 (I2220, OriginOS 6) | [ADB over Wi-Fi, debloat, Nova home-gesture issue, Phone Link drain and root assessment](iqoo-12/README.md) |
 | TP-Link XX530v GPON router (Airtel Xstream) | [XPON/WAN setup, SSH/Telnet restrictions, backup recovery and OpenWrt assessment](tp-link-xx530v/README.md) |
-| MacBook Pro CYHK4930M2 (Mac16,7, macOS 27) | [Change log with rollbacks: AirPods no longer open Music](macbook-pro-cyhk4930m2/README.md) |
+| MacBook Pro CYHK4930M2 (Mac16,7, macOS 27) | [Change log with rollbacks: disable `rcd` for AirPods](macbook-pro-cyhk4930m2/README.md) |
 | TP-Link ER605 v2 "rigwarl" (OpenWrt) | [Switch, Tailscale subnet router/exit node, ad blocking and device watchdog](../er605-openwrt/README.md) |
 
 Health and runtime readings are snapshots. Check the date before using them to

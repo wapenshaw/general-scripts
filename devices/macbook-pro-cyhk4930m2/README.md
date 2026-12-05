@@ -25,7 +25,7 @@ launchctl kill SIGTERM gui/$(id -u)/com.apple.rcd   # "No process to signal": it
 ```
 
 Verified: `launchctl print-disabled gui/$(id -u)` lists `"com.apple.rcd" => disabled`.
-The setting survives reboots.
+The setting survives reboots. Not yet tested: whether connecting AirPods still opens Music.
 
 **Possible side effects:** the keyboard play/pause key and AirPods tap controls
 may stop controlling other players.
